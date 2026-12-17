@@ -1240,8 +1240,23 @@ h1 .h1__break {
     height: 32px;
   }
 
+  .case-stories {
+    margin-top: 32px;
+    margin-inline: calc(50% - 50vw);
+    width: 100vw;
+    max-width: 100vw;
+    overflow: visible;
+  }
+
   .case-stories__stage {
+    --story-gap: 10px;
     width: 100%;
+  }
+
+  .case-stories__stage::before,
+  .case-stories__item {
+    /* Center story dominates; side frames bleed past the viewport */
+    width: min(72vw, 300px);
   }
 
   .case-page--ucry .case-row {
@@ -1275,10 +1290,6 @@ h1 .h1__break {
 
   .case-stack {
     width: 100%;
-  }
-
-  .case-stories {
-    margin-top: 32px;
   }
 
   /* Case pages: mobile-only — hide CTAs; keep desktop unchanged */
