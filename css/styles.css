@@ -226,7 +226,12 @@ h1 .h1__break {
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  touch-action: pan-x;
+}
+
+@media (min-width: 721px) {
+  .cases {
+    touch-action: pan-x;
+  }
 }
 
 .cases img {
@@ -1046,9 +1051,15 @@ h1 .h1__break {
     margin: 40px 0 0;
     padding-inline: 0;
     overflow: visible;
+    cursor: default;
+  }
+
+  /* Don't trap vertical page scroll under a finger on any horizontal strip */
+  .cases,
+  .case-marquee__viewport,
+  .case-mascots__row {
     touch-action: auto;
     overscroll-behavior: auto;
-    cursor: default;
   }
 
   .cases__track {
@@ -1192,7 +1203,6 @@ h1 .h1__break {
     margin-inline: calc(var(--pad) * -1);
     padding-inline: var(--pad);
     overflow-x: auto;
-    overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
