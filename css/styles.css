@@ -559,6 +559,10 @@ h1 .h1__break {
   transform: rotate(-45deg);
 }
 
+.case-nav--next-only {
+  justify-content: flex-end;
+}
+
 .case-marquee {
   margin: 75px calc(var(--pad) * -1) 0;
   padding-inline: 0;
@@ -1108,7 +1112,7 @@ h1 .h1__break {
   }
 
   .case-row {
-    margin-top: 48px;
+    margin-top: 16px;
     gap: 16px;
   }
 
@@ -1136,26 +1140,17 @@ h1 .h1__break {
     border-radius: 16px;
   }
 
-  /* Tall 9:16 clips: horizontal strip instead of three full-height stacks */
   .case-row--video {
-    display: flex;
-    grid-template-columns: none;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    margin-inline: calc(var(--pad) * -1);
-    padding-inline: var(--pad);
-    gap: 12px;
-  }
-
-  .case-row--video::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    gap: 16px;
   }
 
   .case-row--video video {
-    width: min(220px, 58vw);
-    flex: none;
+    width: 100%;
   }
 
   .case-mascots {
