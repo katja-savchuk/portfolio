@@ -1,0 +1,17 @@
+.DS_Store
+*.log
+node_modules/
+.cursor/
+
+# Scratch / unused exports
+123.png
+321.png
+53.png
+Main File 2 1.png
+img/
+font/*
+!font/Inter_18pt-Regular.ttf
+!font/Inter_18pt-Bold.ttf
+!font/Inter_24pt-Medium.ttf
+!font/Inter_24pt-Regular.ttf
+!font/Inter_28pt-Medium.ttf
