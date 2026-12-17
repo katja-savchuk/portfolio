@@ -208,6 +208,16 @@ h1 {
   text-align: left;
 }
 
+h1 .h1__break {
+  display: none;
+}
+
+@media (min-width: 721px) {
+  h1 .h1__break {
+    display: none;
+  }
+}
+
 .cases {
   margin: 94px calc(var(--pad) * -1) 0;
   padding-inline: var(--pad);
@@ -989,9 +999,9 @@ h1 {
 
   .cv,
   .tg {
-    height: 44px;
-    padding: 0 16px;
-    font-size: 16px;
+    height: 57.2px;
+    padding: 0 20.8px;
+    font-size: 20.8px;
   }
 
   .avatar {
@@ -1006,12 +1016,26 @@ h1 {
     line-height: 1.2;
   }
 
+  h1 .h1__break {
+    display: revert;
+  }
+
   .cases {
-    margin-top: 40px;
+    margin: 40px 0 0;
+    padding-inline: 0;
+    overflow: visible;
+    cursor: default;
+  }
+
+  .cases__track {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 32px;
   }
 
   .case {
-    width: min(520px, 86vw);
+    width: 100%;
   }
 
   .case__head {

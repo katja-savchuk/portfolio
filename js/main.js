@@ -2,36 +2,32 @@ const cases = document.querySelector(".cases");
 const track = document.querySelector(".cases__track");
 
 if (cases && track) {
+  const mq = window.matchMedia("(max-width: 720px)");
   const originals = [...track.children];
   const count = originals.length;
 
-  const before = document.createDocumentFragment();
-  const after = document.createDocumentFragment();
-
-  originals.forEach((node) => {
-    const leading = node.cloneNode(true);
-    const trailing = node.cloneNode(true);
-    leading.setAttribute("aria-hidden", "true");
-    trailing.setAttribute("aria-hidden", "true");
-    before.appendChild(leading);
-    after.appendChild(trailing);
-  });
-
-  track.insertBefore(before, track.firstChild);
-  track.appendChild(after);
-
   let setWidth = 0;
+  let jumping = false;
+  let carouselOn = false;
+  let dragPending = false;
+  let dragged = false;
+  let suppressClick = false;
+  let pointerId = null;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
 
   const measure = () => {
     const first = track.children[count];
     const next = track.children[count * 2];
+    if (!first || !next) {
+      setWidth = 0;
+      return;
+    }
     setWidth = next.offsetLeft - first.offsetLeft;
   };
 
-  let jumping = false;
-
   const normalize = () => {
-    if (!setWidth || jumping) return;
+    if (!carouselOn || !setWidth || jumping) return;
     if (cases.scrollLeft < setWidth) {
       jumping = true;
       cases.scrollLeft += setWidth;
@@ -43,38 +39,18 @@ if (cases && track) {
     }
   };
 
-  measure();
-  cases.scrollLeft = setWidth;
-
-  cases.addEventListener("scroll", normalize, { passive: true });
-
-  window.addEventListener("resize", () => {
-    const offset = setWidth ? cases.scrollLeft - setWidth : 0;
-    measure();
-    jumping = true;
-    cases.scrollLeft = setWidth + (offset % setWidth);
-    jumping = false;
-  });
-
-  let dragPending = false;
-  let dragged = false;
-  let suppressClick = false;
-  let pointerId = null;
-  let dragStartX = 0;
-  let dragStartScroll = 0;
-
-  cases.addEventListener("pointerdown", (event) => {
-    // Mouse drag only; touch uses native overflow-x scrolling.
+  const onPointerDown = (event) => {
+    if (!carouselOn) return;
     if (event.pointerType !== "mouse" || event.button !== 0) return;
     dragPending = true;
     dragged = false;
     pointerId = event.pointerId;
     dragStartX = event.clientX;
     dragStartScroll = cases.scrollLeft;
-  });
+  };
 
-  cases.addEventListener("pointermove", (event) => {
-    if (!dragPending || event.pointerId !== pointerId) return;
+  const onPointerMove = (event) => {
+    if (!carouselOn || !dragPending || event.pointerId !== pointerId) return;
     const dx = event.clientX - dragStartX;
     if (!dragged) {
       if (Math.abs(dx) < 6) return;
@@ -83,7 +59,7 @@ if (cases && track) {
       if (event.isTrusted) cases.setPointerCapture(event.pointerId);
     }
     cases.scrollLeft = dragStartScroll - dx;
-  });
+  };
 
   const stopDragging = (event) => {
     if (!dragPending || event.pointerId !== pointerId) return;
@@ -93,29 +69,91 @@ if (cases && track) {
     cases.classList.remove("is-dragging");
   };
 
+  const onClickCapture = (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+  const onDragStart = (event) => event.preventDefault();
+
+  const onWheel = (event) => {
+    if (!carouselOn) return;
+    if (event.deltaX === 0 && event.deltaY === 0) return;
+    event.preventDefault();
+  };
+
+  const onResize = () => {
+    if (!carouselOn) return;
+    const offset = setWidth ? cases.scrollLeft - setWidth : 0;
+    measure();
+    jumping = true;
+    cases.scrollLeft = setWidth + (offset % setWidth);
+    jumping = false;
+  };
+
+  const enableCarousel = () => {
+    if (carouselOn) return;
+
+    const before = document.createDocumentFragment();
+    const after = document.createDocumentFragment();
+
+    originals.forEach((node) => {
+      const leading = node.cloneNode(true);
+      const trailing = node.cloneNode(true);
+      leading.setAttribute("aria-hidden", "true");
+      trailing.setAttribute("aria-hidden", "true");
+      before.appendChild(leading);
+      after.appendChild(trailing);
+    });
+
+    track.replaceChildren();
+    track.appendChild(before);
+    originals.forEach((node) => track.appendChild(node));
+    track.appendChild(after);
+
+    measure();
+    cases.scrollLeft = setWidth;
+    carouselOn = true;
+  };
+
+  const disableCarousel = () => {
+    if (!carouselOn && track.children.length === count) {
+      track.replaceChildren(...originals);
+      cases.scrollLeft = 0;
+      cases.classList.remove("is-dragging");
+      dragPending = false;
+      dragged = false;
+      return;
+    }
+
+    track.replaceChildren(...originals);
+    cases.scrollLeft = 0;
+    cases.classList.remove("is-dragging");
+    dragPending = false;
+    dragged = false;
+    setWidth = 0;
+    carouselOn = false;
+  };
+
+  const syncMode = () => {
+    if (mq.matches) disableCarousel();
+    else enableCarousel();
+  };
+
+  cases.addEventListener("scroll", normalize, { passive: true });
+  window.addEventListener("resize", onResize);
+  cases.addEventListener("pointerdown", onPointerDown);
+  cases.addEventListener("pointermove", onPointerMove);
   cases.addEventListener("pointerup", stopDragging);
   cases.addEventListener("pointercancel", stopDragging);
-  cases.addEventListener(
-    "click",
-    (event) => {
-      if (!suppressClick) return;
-      suppressClick = false;
-      event.preventDefault();
-      event.stopPropagation();
-    },
-    true
-  );
-  cases.addEventListener("dragstart", (event) => event.preventDefault());
+  cases.addEventListener("click", onClickCapture, true);
+  cases.addEventListener("dragstart", onDragStart);
+  cases.addEventListener("wheel", onWheel, { passive: false });
+  mq.addEventListener("change", syncMode);
 
-  // Keep desktop wheel/trackpad from scrolling the gallery (design system).
-  cases.addEventListener(
-    "wheel",
-    (event) => {
-      if (event.deltaX === 0 && event.deltaY === 0) return;
-      event.preventDefault();
-    },
-    { passive: false }
-  );
+  syncMode();
 }
 
 const marquee = document.querySelector(".case-marquee__viewport");
