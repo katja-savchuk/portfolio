@@ -559,9 +559,6 @@ h1 .h1__break {
   transform: rotate(-45deg);
 }
 
-.case-nav--next-only {
-  justify-content: flex-end;
-}
 
 .case-marquee {
   margin: 75px calc(var(--pad) * -1) 0;
@@ -1220,5 +1217,18 @@ h1 .h1__break {
 
   .case-page--ucry .case-nav {
     margin-top: 56px;
+  }
+
+  /* Chistaya: mobile-only — hide CTAs and home link; desktop unchanged */
+  .case-page--chistaya .nav__actions {
+    display: none;
+  }
+
+  .case-page--chistaya .case-nav__link--home {
+    display: none;
+  }
+
+  .case-page--chistaya .case-nav {
+    justify-content: flex-end;
   }
 }
