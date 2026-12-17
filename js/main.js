@@ -35,11 +35,10 @@ if (cases && track) {
 
   const onWheel = (event) => {
     if (!carouselOn) return;
-    // Prefer native horizontal trackpad; map vertical wheel to horizontal scroll.
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (event.deltaY === 0) return;
+    const dx = event.deltaX !== 0 ? event.deltaX : event.deltaY;
+    if (dx === 0) return;
     event.preventDefault();
-    cases.scrollLeft += event.deltaY;
+    cases.scrollLeft += dx;
   };
 
   const onResize = () => {
