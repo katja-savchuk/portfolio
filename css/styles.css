@@ -989,6 +989,13 @@ h1 .h1__break {
   }
 }
 
+@media (min-width: 721px) and (max-width: 940px) {
+  .case-copy,
+  .case-copy--half {
+    row-gap: 40px;
+  }
+}
+
 @media (max-width: 720px) {
   .screen {
     --pad: 20px;
