@@ -211,8 +211,12 @@ h1 {
 .cases {
   margin: 94px calc(var(--pad) * -1) 0;
   padding-inline: var(--pad);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   cursor: grab;
+  scrollbar-width: none;
 }
 
 .cases.is-dragging {
@@ -958,8 +962,89 @@ h1 {
 }
 
 @media (max-width: 720px) {
+  .screen {
+    --pad: 20px;
+    --header-pad: 16px;
+    padding-bottom: 32px;
+  }
+
   .nav {
+    flex-wrap: wrap;
     align-items: center;
+    gap: 14px 0;
+    min-height: 0;
+  }
+
+  .nav__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .nav__actions {
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .cv,
+  .tg {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 16px;
+  }
+
+  .avatar {
+    width: 88px;
+    margin-top: 40px;
+  }
+
+  h1 {
+    margin-top: 20px;
+    max-width: none;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .cases {
+    margin-top: 48px;
+  }
+
+  .case {
+    width: min(520px, 86vw);
+  }
+
+  .case__head {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .case__arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .case h2,
+  .case p {
+    font-size: 18px;
+  }
+
+  .case p {
+    width: 100%;
+  }
+
+  .foot {
+    margin-top: 48px;
+    gap: 12px 24px;
+    font-size: 16px;
+  }
+
+  .foot__city img {
+    width: 24px;
+    height: 24px;
   }
 
   .case-row--3,
@@ -993,4 +1078,13 @@ h1 {
     margin-left: 0;
   }
 
+  .case-title {
+    margin-top: 40px;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .case-hero {
+    margin-top: 40px;
+  }
 }
