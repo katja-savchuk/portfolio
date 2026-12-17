@@ -972,6 +972,23 @@ h1 .h1__break {
   }
 }
 
+/* Tablet: «О проекте» — label on top, full text left-aligned */
+@media (max-width: 940px) {
+  .case-copy,
+  .case-copy--half {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    text-align: left;
+  }
+
+  .case-copy__label,
+  .case-copy__text {
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
 @media (max-width: 720px) {
   .screen {
     --pad: 20px;
