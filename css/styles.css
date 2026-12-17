@@ -1236,6 +1236,10 @@ h1 .h1__break {
   }
 
   .case-page--ucry .case-row {
+    margin-top: 32px;
+  }
+
+  .case-page--ucry .case-copy + .case-row {
     margin-top: 40px;
   }
 
@@ -1243,16 +1247,50 @@ h1 .h1__break {
     margin-top: 56px;
   }
 
-  /* Chistaya: mobile-only — hide CTAs and home link; desktop unchanged */
-  .case-page--chistaya .nav__actions {
+  .case-title br {
     display: none;
   }
 
-  .case-page--chistaya .case-nav__link--home {
+  .case-note {
+    margin-top: 32px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .case-note + .case-row--2-full {
+    margin-top: 32px;
+  }
+
+  .case-mosaic,
+  .case-band,
+  .case-spread {
+    margin-top: 32px;
+    border-radius: 16px;
+  }
+
+  .case-stack {
+    width: 100%;
+  }
+
+  .case-stories {
+    margin-top: 32px;
+  }
+
+  /* Case pages: mobile-only — hide CTAs; keep desktop unchanged */
+  .case-page .nav__actions {
     display: none;
   }
 
-  .case-page--chistaya .case-nav {
+  .case-page .case-nav__link--home {
+    display: none;
+  }
+
+  .case-page .case-nav:has(.case-nav__link--next) {
     justify-content: flex-end;
+  }
+
+  /* Last case has only «На главную» — keep it on mobile */
+  .case-page .case-nav:not(:has(.case-nav__link--next)) .case-nav__link--home {
+    display: inline-flex;
   }
 }
