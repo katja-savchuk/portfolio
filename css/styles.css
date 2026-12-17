@@ -1127,8 +1127,8 @@ h1 .h1__break {
     margin-top: 20px;
   }
 
-  .case-copy br,
-  .case-mascots__text br {
+  /* Forced desktop line breaks — flow naturally on mobile */
+  br:not(.h1__break) {
     display: none;
   }
 
@@ -1245,10 +1245,6 @@ h1 .h1__break {
 
   .case-page--ucry .case-nav {
     margin-top: 56px;
-  }
-
-  .case-title br {
-    display: none;
   }
 
   .case-note {
