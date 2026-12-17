@@ -9,12 +9,6 @@ if (cases && track) {
   let setWidth = 0;
   let jumping = false;
   let carouselOn = false;
-  let dragPending = false;
-  let dragged = false;
-  let suppressClick = false;
-  let pointerId = null;
-  let dragStartX = 0;
-  let dragStartScroll = 0;
 
   const measure = () => {
     const first = track.children[count];
@@ -39,49 +33,13 @@ if (cases && track) {
     }
   };
 
-  const onPointerDown = (event) => {
-    if (!carouselOn) return;
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-    dragPending = true;
-    dragged = false;
-    pointerId = event.pointerId;
-    dragStartX = event.clientX;
-    dragStartScroll = cases.scrollLeft;
-  };
-
-  const onPointerMove = (event) => {
-    if (!carouselOn || !dragPending || event.pointerId !== pointerId) return;
-    const dx = event.clientX - dragStartX;
-    if (!dragged) {
-      if (Math.abs(dx) < 6) return;
-      dragged = true;
-      cases.classList.add("is-dragging");
-      if (event.isTrusted) cases.setPointerCapture(event.pointerId);
-    }
-    cases.scrollLeft = dragStartScroll - dx;
-  };
-
-  const stopDragging = (event) => {
-    if (!dragPending || event.pointerId !== pointerId) return;
-    dragPending = false;
-    if (dragged) suppressClick = true;
-    dragged = false;
-    cases.classList.remove("is-dragging");
-  };
-
-  const onClickCapture = (event) => {
-    if (!suppressClick) return;
-    suppressClick = false;
-    event.preventDefault();
-    event.stopPropagation();
-  };
-
-  const onDragStart = (event) => event.preventDefault();
-
   const onWheel = (event) => {
     if (!carouselOn) return;
-    if (event.deltaX === 0 && event.deltaY === 0) return;
+    // Prefer native horizontal trackpad; map vertical wheel to horizontal scroll.
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.deltaY === 0) return;
     event.preventDefault();
+    cases.scrollLeft += event.deltaY;
   };
 
   const onResize = () => {
@@ -119,20 +77,8 @@ if (cases && track) {
   };
 
   const disableCarousel = () => {
-    if (!carouselOn && track.children.length === count) {
-      track.replaceChildren(...originals);
-      cases.scrollLeft = 0;
-      cases.classList.remove("is-dragging");
-      dragPending = false;
-      dragged = false;
-      return;
-    }
-
     track.replaceChildren(...originals);
     cases.scrollLeft = 0;
-    cases.classList.remove("is-dragging");
-    dragPending = false;
-    dragged = false;
     setWidth = 0;
     carouselOn = false;
   };
@@ -144,13 +90,8 @@ if (cases && track) {
 
   cases.addEventListener("scroll", normalize, { passive: true });
   window.addEventListener("resize", onResize);
-  cases.addEventListener("pointerdown", onPointerDown);
-  cases.addEventListener("pointermove", onPointerMove);
-  cases.addEventListener("pointerup", stopDragging);
-  cases.addEventListener("pointercancel", stopDragging);
-  cases.addEventListener("click", onClickCapture, true);
-  cases.addEventListener("dragstart", onDragStart);
   cases.addEventListener("wheel", onWheel, { passive: false });
+  cases.addEventListener("dragstart", (event) => event.preventDefault());
   mq.addEventListener("change", syncMode);
 
   syncMode();

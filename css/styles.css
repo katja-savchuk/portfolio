@@ -225,13 +225,7 @@ h1 .h1__break {
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  cursor: grab;
   scrollbar-width: none;
-}
-
-.cases.is-dragging {
-  cursor: grabbing;
-  user-select: none;
 }
 
 .cases::-webkit-scrollbar {
@@ -271,9 +265,6 @@ h1 .h1__break {
   transform: scale(1.05);
 }
 
-.cases.is-dragging .case__media img {
-  transform: scale(1);
-}
 
 .case__head {
   display: flex;
