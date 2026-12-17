@@ -1046,6 +1046,8 @@ h1 .h1__break {
     margin: 40px 0 0;
     padding-inline: 0;
     overflow: visible;
+    touch-action: auto;
+    overscroll-behavior: auto;
     cursor: default;
   }
 
